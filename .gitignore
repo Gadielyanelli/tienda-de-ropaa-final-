@@ -1,0 +1,20 @@
+# Dependencias de JavaScript
+node_modules/
+
+# Archivos generados por Expo
+.expo/
+dist/
+web-build/
+
+# Entornos y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Variables locales y secretos
+.env
+.env.*
+!.env.example
+
+/tienda-de-ropaleonardo/
