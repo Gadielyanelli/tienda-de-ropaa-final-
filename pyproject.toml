@@ -5,7 +5,7 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi",
     "uvicorn[standard]",
-    "supabase",
+    "psycopg[binary]",
     "python-dotenv",
     "mercadopago",
 ]

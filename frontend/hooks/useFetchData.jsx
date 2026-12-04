@@ -1,7 +1,6 @@
 ﻿import { useState, useEffect } from "react";
 
 const URLAPI = "https://api-tienda-de-ropa-api-tienda-de-ro.vercel.app/api-tienda-de-ropa.json";
-
 function agregarIds(productos) {
   return productos.map((producto, indice) => ({
     ...producto,
@@ -14,13 +13,14 @@ function procesarRespuesta(respuesta) {
     if (!respuesta.ok) {
       throw new Error(
         typeof res.detail === "string"
-          ? res.detail
-          : `El servidor respondiÃ³ con estado ${respuesta.status}`,
+        ? res.detail
+        : `El servidor respondiÃ³ con estado ${respuesta.status}`,
       );
     }
     return res;
   });
 }
+
 
 export function obtenerProducto(id) {
   return fetch(URLAPI)

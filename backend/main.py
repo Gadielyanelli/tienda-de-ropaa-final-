@@ -1,13 +1,20 @@
 import json
+import os
 import threading
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
-
+ROOT_DIR = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT_DIR / ".env")
+password = os.getenv("contraseña")
 DATA_FILE = Path(__file__).resolve().parents[1] / "tiendaDeRopa.json"
+
+urlDB = (f"postgresql://postgres.jcwfazxotcbpkogfzmpn:{password}@aws-2-us-east-1.pooler.supabase.com:5432/postgres")
 data_lock = threading.RLock()
 
 
@@ -21,6 +28,8 @@ class ItemCarrito(BaseModel):
     id: int
     cantidad: int = Field(gt=0)
     talla: str | None = None
+    nombre: str = Field(min_length=1)
+    precio: float = Field(gt=0)
 
 
 class CheckoutRequest(BaseModel):

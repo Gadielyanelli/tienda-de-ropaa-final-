@@ -6,6 +6,8 @@ import { useCart } from "../../context/CartContext";
 import CarritoItem from "../../components/carritoItem";
 import { carritoStyles as styles } from "../../styles";
 
+const API_BASE_URL = (process.env.EXPO_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+
 export default function CarritoPantalla() {
   const { carrito, removeFromCart, clearCart, total } = useCart();
   const router = useRouter();
@@ -31,14 +33,25 @@ export default function CarritoPantalla() {
 
     setCargando(true);
     try {
-      // Demora breve para representar el proceso de una compra de prueba.
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      const data = {
-        success: true,
-        numeroOrden: `SIM-${Date.now()}`,
-        total: Number(total) || 0,
-        mensaje: "Pedido de prueba creado. No se realizo ningun cobro.",
-      };
+      const respuesta = await fetch(`${API_BASE_URL}/checkout`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          comprador: { nombre: nombre.trim(), direccion: direccion.trim() },
+          items: carrito.map((item) => ({
+            id: item.id,
+            nombre: item.nombre,
+            precio: Number(item.precio),
+            cantidad: 1,
+            talla: item.talla ?? null,
+          })),
+          total: Number(total) || 0,
+        }),
+      });
+      const data = await respuesta.json();
+      if (!respuesta.ok) {
+        throw new Error(data.detail || "No se pudo guardar la orden.");
+      }
 
       setOrden(data);
       clearCart();

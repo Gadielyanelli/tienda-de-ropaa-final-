@@ -21,6 +21,13 @@ EXPO_PUBLIC_API_URL=http://192.168.1.10:8000
 
 Reemplaza la dirección por la IP de tu computadora en la red local (necesario para Expo Go en un teléfono). En el emulador Android suele usarse `http://10.0.2.2:8000`. Reinicia Expo después de cambiar la URL.
 
+### Guardar ordenes de prueba en Supabase
+
+Antes de probar el checkout, ejecuta `backend/migrations/003_normalizar_ordenes.sql` en el SQL Editor de Supabase. La migracion separa los articulos en `detalle_orden` y los datos del comprador en columnas. Copia los pedidos existentes antes de quitar las columnas JSON.
+
+El backend guarda nombre, direccion, metodo de pago y total en `ordenes`, y cada articulo en una fila de `detalle_orden`. Configura la variable `contraseña` en el `.env` de la raiz; manten ese archivo privado. Instala o actualiza las dependencias con `py -m pip install -e .` y reinicia FastAPI.
+
+Configura `EXPO_PUBLIC_API_URL` en `frontend/.env.local` para apuntar al backend FastAPI. El checkout es simulado: no cobra ni descuenta stock.
 ## Get started
 
 1. Install dependencies
